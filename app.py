@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import folium
 from streamlit_folium import st_folium
+from analises_pmlllbe import painel_ampliado
 
 BASE = Path(__file__).resolve().parent
 CENTRO = [-22.97900009, -49.87099838]  # Referência municipal, não geocodificação das unidades.
@@ -171,7 +172,7 @@ with st.sidebar:
     st.caption(f'Escolas no filtro: {len(filtradas)}/{len(escolas)}')
     st.caption(f'Iniciativas no filtro: {len(agentes_filtrados)}/{len(agentes)}')
 
-aba_geral, aba_escola, aba_agentes, aba_mapa, aba_qualidade = st.tabs(['Visão geral','Escolas e bibliotecas','Iniciativas culturais','Mapa geográfico','Metodologia e qualidade'])
+aba_geral, aba_escola, aba_agentes, aba_mapa, aba_qualidade, aba_ampliada = st.tabs(['Visão geral','Escolas e bibliotecas','Iniciativas culturais','Mapa geográfico','Metodologia e qualidade','Diagnóstico ampliado'])
 
 with aba_geral:
     st.subheader('Indicadores essenciais')
@@ -326,3 +327,7 @@ with aba_qualidade:
 
 st.divider()
 st.caption('Painel demonstrativo de planejamento cultural • Ourinhos/SP • Não publicar bases originais dos formulários no repositório.')
+
+# Integração PMLLLBE: módulo adicional independente, sem alterar as análises existentes.
+with aba_ampliada:
+    painel_ampliado(escolas, agentes)

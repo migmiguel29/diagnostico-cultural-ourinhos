@@ -1,0 +1,71 @@
+{
+  "versao": "2026-12-01",
+  "descricao": "Integração incremental de questionários PMLLLBE de Ourinhos; sem reimportar cópias idênticas.",
+  "fontes": [
+    {
+      "nome": "escolas_originais",
+      "respostas": 31,
+      "status": "mantida sem alteração",
+      "sha256": "b289712cc71bc44db72c029e7d234875cc5ca16872e3d549d9d5c6d8c58dbc0e"
+    },
+    {
+      "nome": "iniciativas_culturais_originais",
+      "respostas": 7,
+      "status": "mantida sem alteração",
+      "sha256": "73e72867f8667dfb1c3af0540d39f8e8f4136f6968b704800bd58c7905565108"
+    },
+    {
+      "nome": "autores_produtores",
+      "respostas": 22,
+      "status": "nova",
+      "sha256": "64c2653b1e7fab25579bceaaf39019a0954e46fbfbd25b975ad5c68a70a08a45"
+    },
+    {
+      "nome": "acoes_literarias",
+      "respostas": 11,
+      "status": "nova",
+      "sha256": "ad7c465e2ad29b5ec5b686786f01985c1ce8e61676577aa1c49b2e8f2c486214"
+    },
+    {
+      "nome": "mapeamento_complementar",
+      "respostas": 2,
+      "status": "nova",
+      "sha256": "d56ce532e16ab1c9fba8e769d5be9ca1effc45c117af66a6a22670511470f36b"
+    },
+    {
+      "nome": "bibliotecas_pml",
+      "respostas": 14,
+      "status": "nova",
+      "sha256": "1a4aebc855d2619a1b4ad88c0f35f2cdb1b2cfe829232f935961270c671c6ac5"
+    }
+  ],
+  "duplicatas_de_arquivo_ignoradas": [
+    {
+      "arquivo": "Formulário sem título.csv (3).zip",
+      "igual_a": "Formulário sem título.csv.zip",
+      "sha256": "73e72867f8667dfb1c3af0540d39f8e8f4136f6968b704800bd58c7905565108"
+    },
+    {
+      "arquivo": "Formulário sem título.csv (4).zip",
+      "igual_a": "Formulário sem título.csv (1).zip",
+      "sha256": "b289712cc71bc44db72c029e7d234875cc5ca16872e3d549d9d5c6d8c58dbc0e"
+    }
+  ],
+  "contagens": {
+    "formulario_respostas_total": 87,
+    "escolas_respostas": 31,
+    "iniciativas_respostas": 7,
+    "autores_respostas": 22,
+    "acoes_respostas": 13,
+    "bibliotecas_respostas": 14
+  },
+  "sem_merge_entre_formularios": true,
+  "observacoes": [
+    "Respostas não representam estabelecimentos ou pessoas únicos entre questionários.",
+    "Ações literárias possuem nome Entre Livros em duas respostas com informações diferentes; preservar ambas e indicar duplicidade possível.",
+    "Biblioteca Tristão de Athayde e Bordado e Prosa são nomes potencialmente correlacionáveis a iniciativas culturais originais; correspondência precisa de validação, sem somar como novas instituições distintas.",
+    "Nomes e contatos dos responsáveis não são publicados. Respostas individuais de autodeclaração racial/gênero são omitidas.",
+    "Sem coordenadas verificadas nos novos questionários: georreferenciar novas instituições apenas com referência autorizada.",
+    "Dados publicados são respostas auto-declaradas e não constituem censo municipal."
+  ]
+}
