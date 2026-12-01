@@ -1,5 +1,35 @@
 # Diagnóstico Cultural de Ourinhos
 
+## Ampliação PMLLLBE — dezembro de 2026
+
+O aplicativo preserva as cinco seções anteriores (visão geral, escolas, iniciativas culturais, mapa e metodologia) e acrescenta **✨ Diagnóstico ampliado**, com quatro subáreas:
+
+- **Cruzamentos:** indicadores normalizados por fonte, principais eixos do PMLLLBE, desafios de agentes e autores e propostas de evolução territorial.
+- **Autores e produção:** 22 respostas de pessoas produtoras e instituições, temáticas, fomento e interesse no fórum.
+- **Ações literárias:** 13 respostas (11 do formulário de ações e 2 do mapeamento complementar), gratuidade, abertura ao público, periodicidade e mediação.
+- **Bibliotecas complementares:** 14 respostas sobre acervo, público, circulação, infraestrutura e promoção da leitura.
+
+**Total: 87 respostas documentadas em seis fontes/questionários.** Não equivalem a 87 pessoas ou equipamentos distintos. Formulários idênticos enviados duas vezes foram descartados, mas respostas distintas com nomes parecidos foram mantidas e marcadas para conferência. A base escolar continua com 31 respostas e 29 posições geográficas distintas; nenhuma coordenada nova foi inventada.
+
+### Organização e proteção de dados
+
+| Base | Linhas | Finalidade |
+|---|---:|---|
+| `data/escolas.csv` | 31 | Escolas e mapa anterior, sem alteração |
+| `data/agentes.csv` | 7 | Iniciativas culturais originais, sem alteração |
+| `data/pml_autores.csv` | 22 | Produção autoral |
+| `data/pml_acoes_literarias.csv` | 13 | Ações de leitura e coletivos |
+| `data/pml_bibliotecas.csv` | 14 | Bibliotecas/salas complementares |
+
+Os dados originais (planilhas completas com informações pessoais) não são publicados. A versão analítica mantém identificadores pseudonimizados para participantes individuais, nomes de instituições e de ações de interesse público, e exclui e-mails e telefones. O repositório é público: não considerar a interface “interna” como controle de acesso a dados no GitHub.
+
+O tema foi renovado com cores turquesa, azul, coral e violeta, com abas organizadas e cartões de indicadores. A atualização do repositório é implantada pelo Streamlit Community Cloud conectado à branch `main`.
+
+Fonte e deduplicação: `data/manifesto_integracao.json`. Módulo analítico: `analises_pmlllbe.py`.
+
+---
+
+
 Dashboard de distribuição e acesso à cultura para dados de **31 respostas de escolas (29 locais distintos)** e **7 iniciativas culturais**, construído com Streamlit.
 
 ## Situação: georreferenciado
