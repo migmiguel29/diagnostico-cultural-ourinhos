@@ -13,8 +13,8 @@ import streamlit as st
 
 RAIZ = Path(__file__).resolve().parent
 BASES = RAIZ / "data"
-AZUL = '#136B77'
-CORES = ['#136B77', '#4E936D', '#5667AA', '#CC8756', '#8A6AA0', '#C06A82']
+AZUL = '#0E9FA8'
+CORES = ['#0E9FA8', '#F16F52', '#7B55D8', '#F2B64C', '#1688BF', '#D64E91']
 
 
 def carregar_csv(nome):
@@ -47,10 +47,11 @@ def chart_contagens(df, col, titulo, legenda='Respostas', limite=14):
     c = c.where(c.ne(''), 'Não informado')
     agg = c.value_counts().head(limite).rename_axis('Categoria').reset_index(name=legenda)
     fig = px.bar(agg.iloc[::-1], x=legenda, y='Categoria', text=legenda,
-                 orientation='h', color_discrete_sequence=[AZUL])
+                 orientation='h', color='Categoria', color_discrete_sequence=CORES)
     fig.update_traces(textposition='outside', cliponaxis=False)
     fig.update_layout(title=titulo, margin=dict(t=45, l=10, r=25, b=18),
-                      height=max(290, 115 + len(agg)*40), showlegend=False)
+                      height=max(290, 115 + len(agg)*40), showlegend=False,
+                      plot_bgcolor='rgba(0,0,0,0)',paper_bgcolor='rgba(0,0,0,0)',font_color='#254868')
     fig.update_yaxes(title=None)
     fig.update_xaxes(dtick=1)
     st.plotly_chart(fig, use_container_width=True)
@@ -65,8 +66,9 @@ def multiescolha(df, campo, titulo, tamanho=12):
         st.info('Sem respostas para este recorte.')
         return
     d=counts.rename_axis('Tema').reset_index(name='Menções').iloc[::-1]
-    fig=px.bar(d,x='Menções',y='Tema',orientation='h',text='Menções',color_discrete_sequence=[AZUL])
-    fig.update_layout(title=titulo,height=max(330,140+len(d)*33),margin=dict(t=45,l=0,r=30,b=20),showlegend=False)
+    fig=px.bar(d,x='Menções',y='Tema',orientation='h',text='Menções',color='Tema',color_discrete_sequence=CORES)
+    fig.update_layout(title=titulo,height=max(330,140+len(d)*33),margin=dict(t=45,l=0,r=30,b=20),showlegend=False,
+                      plot_bgcolor='rgba(0,0,0,0)',paper_bgcolor='rgba(0,0,0,0)',font_color='#254868')
     fig.update_traces(textposition='outside',cliponaxis=False)
     fig.update_yaxes(title=None)
     fig.update_xaxes(dtick=1)
@@ -283,7 +285,16 @@ def painel_ampliado(escolas,agentes):
     except (OSError,ValueError) as exc:
         st.error(f'Uma base complementar não pôde ser carregada: {exc}. Os indicadores anteriores continuam preservados.')
         return
-    st.caption('PMLLLBE — Dados de 2026 · versão integrada 01/12/2026 · nomes de responsáveis e contatos excluídos')
+    st.markdown("""
+<div style="border-radius:15px;padding:18px 22px;margin-bottom:16px;color:#FFFFFF;
+background:linear-gradient(110deg,#0D8796 0%,#5B57BD 72%,#C8569A 100%);
+box-shadow:0 8px 22px rgba(56,76,137,.13)">
+  <div style="font-size:12px;letter-spacing:.1em;font-weight:700;opacity:.88">PMLLLBE · OURINHOS · 2026</div>
+  <div style="font-size:22px;font-weight:750;margin-top:5px">✨ Novas perspectivas para o planejamento cultural</div>
+  <div style="font-size:14px;margin-top:5px;opacity:.95">Produção autoral, ações de leitura, bibliotecas e cruzamentos com as pesquisas já existentes.</div>
+</div>
+""", unsafe_allow_html=True)
+st.caption('Integração 01/12/2026 · dados pessoais de responsáveis e contatos excluídos · fontes e denominadores preservados')
     abas=st.tabs(['📊 Cruzamentos','✍️ Autores e produção','🎙️ Ações literárias','📚 Bibliotecas complementares'])
     with abas[0]: montar_comparacoes(escolas,agentes,autores,acoes,bibliotecas)
     with abas[1]: painel_autores(autores)
