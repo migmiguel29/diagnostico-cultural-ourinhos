@@ -294,7 +294,7 @@ box-shadow:0 8px 22px rgba(56,76,137,.13)">
   <div style="font-size:14px;margin-top:5px;opacity:.95">Produção autoral, ações de leitura, bibliotecas e cruzamentos com as pesquisas já existentes.</div>
 </div>
 """, unsafe_allow_html=True)
-st.caption('Integração 01/12/2026 · dados pessoais de responsáveis e contatos excluídos · fontes e denominadores preservados')
+    st.caption('Integração 01/12/2026 · dados pessoais de responsáveis e contatos excluídos · fontes e denominadores preservados')
     abas=st.tabs(['📊 Cruzamentos','✍️ Autores e produção','🎙️ Ações literárias','📚 Bibliotecas complementares'])
     with abas[0]: montar_comparacoes(escolas,agentes,autores,acoes,bibliotecas)
     with abas[1]: painel_autores(autores)
