@@ -1,4 +1,4 @@
-"""Diagnóstico cultural de Ourinhos — painel demonstrativo gerado a partir de dois questionários."""
+"""Diagnóstico cultural de Ourinhos — painel integrado de seis pesquisas PMLLLBE."""
 from pathlib import Path
 import pandas as pd
 import plotly.express as px
@@ -10,15 +10,36 @@ from analises_pmlllbe import painel_ampliado
 
 BASE = Path(__file__).resolve().parent
 CENTRO = [-22.97900009, -49.87099838]  # Referência municipal, não geocodificação das unidades.
-CORES = ['#136B77','#DE8F4F','#5667AA','#8A6AA0','#4E936D','#C06A82']
+CORES = ['#0E9FA8','#F16F52','#7B55D8','#F2B64C','#1688BF','#D64E91']
 SEG_CORES = {'EE':'blue','PEI':'purple','EMEF':'green','EMEI':'orange','NEI':'red'}
 
 st.set_page_config(page_title='Diagnóstico Cultural | Ourinhos', page_icon='📚', layout='wide', initial_sidebar_state='expanded')
 st.markdown('''<style>
-.block-container {padding-top: 1.6rem; max-width: 1300px;}
-h1,h2,h3 {letter-spacing:-.025em;}
-[data-testid="stMetric"] {background:#f5f8fa; border:1px solid #e1e8ed; border-radius:12px; padding:15px;}
-.smallnote {font-size:.90rem;color:#53616d;}
+:root {--cultura-azul:#163C6B;--cultura-turquesa:#0E9FA8;--cultura-coral:#F16F52;--cultura-lilas:#7B55D8;--cultura-ouro:#F2B64C;}
+[data-testid="stAppViewContainer"]{background:linear-gradient(165deg,#F6FCFF 0%,#FCF9FF 45%,#FFFFFF 90%);}
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#EAF8FF 0%,#F2ECFF 100%);border-right:1px solid #DDE8F3;}
+.block-container{padding-top:1.2rem;padding-bottom:3rem;max-width:1400px;}
+h1,h2,h3{letter-spacing:-.025em;color:#193B5B;}
+div[data-testid="stMetric"]{background:linear-gradient(135deg,#FFFFFF 0%,#EEF9FE 100%);border:1px solid #D9EAF2;border-left:5px solid #0E9FA8;border-radius:15px;padding:16px;box-shadow:0 5px 18px rgba(27,75,109,.07);min-height:100px;}
+div[data-testid="column"]:nth-of-type(2) div[data-testid="stMetric"]{border-left-color:#F16F52;}
+div[data-testid="column"]:nth-of-type(3) div[data-testid="stMetric"]{border-left-color:#7B55D8;}
+div[data-testid="column"]:nth-of-type(4) div[data-testid="stMetric"]{border-left-color:#F2B64C;}
+div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#143B5A;font-weight:750;}
+.stTabs [data-baseweb="tab-list"]{gap:.45rem;flex-wrap:wrap;border-bottom:0;padding:.55rem .15rem;}
+.stTabs [data-baseweb="tab"]{border-radius:12px;background:#EAF3FA;color:#254868;font-weight:650;padding:.55rem .9rem;border:1px solid #D5E5F0;}
+.stTabs [data-baseweb="tab"][aria-selected="true"]{background:linear-gradient(110deg,#0E9FA8,#1D72AC)!important;color:#FFFFFF!important;border-color:transparent!important;box-shadow:0 5px 14px rgba(14,159,168,.22);}
+.stTabs [data-baseweb="tab-highlight"]{display:none;}
+[data-testid="stVerticalBlockBorderWrapper"]{border-radius:14px;}
+[data-testid="stExpander"]{border-radius:13px;border:1px solid #D9E6F2;overflow:hidden;}
+[data-testid="stAlert"]{border-radius:13px;}
+.cultura-hero{padding:28px 32px;margin-bottom:22px;border-radius:21px;background:radial-gradient(circle at 91% 12%,rgba(255,221,123,.27),transparent 25%),linear-gradient(114deg,#14385E 0%,#087F94 53%,#7453D5 100%);box-shadow:0 16px 34px rgba(28,67,101,.17);color:#FFFFFF;}
+.cultura-hero .eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.11em;color:#BDF1ED;text-transform:uppercase;}
+.cultura-hero h1{font-size:2.45rem;line-height:1.16;color:#FFFFFF!important;margin:10px 0 8px;font-weight:760;}
+.cultura-hero p{font-size:1rem;color:#E7F8FF!important;max-width:850px;margin:0 0 16px;line-height:1.5;}
+.cultura-chips{display:flex;gap:9px;flex-wrap:wrap;}
+.cultura-chips span{display:inline-block;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.15);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:580;color:#FFF;}
+.smallnote{font-size:.90rem;color:#53616d;}
+@media(max-width:720px){.cultura-hero{padding:22px 18px;border-radius:15px}.cultura-hero h1{font-size:1.8rem}.stTabs [data-baseweb="tab"]{padding:.45rem .6rem;font-size:.8rem}.block-container{padding-top:.7rem}}
 </style>''', unsafe_allow_html=True)
 
 def ler_bases():
@@ -48,11 +69,11 @@ def barras_categoricas(df, coluna, titulo, *, ordem=None, horizontal=True):
     tab = s.rename_axis('Categoria').reset_index(name='Respostas')
     if horizontal:
         tab = tab.iloc[::-1]
-        fig=px.bar(tab, x='Respostas', y='Categoria', orientation='h', text='Respostas', color_discrete_sequence=CORES)
+        fig=px.bar(tab, x='Respostas', y='Categoria', orientation='h', text='Respostas', color='Categoria', color_discrete_sequence=CORES)
         fig.update_yaxes(title=None)
         fig.update_xaxes(title='Número de respostas', dtick=1)
     else:
-        fig=px.bar(tab,x='Categoria',y='Respostas',text='Respostas',color_discrete_sequence=CORES)
+        fig=px.bar(tab,x='Categoria',y='Respostas',text='Respostas',color='Categoria',color_discrete_sequence=CORES)
         fig.update_xaxes(title=None)
         fig.update_yaxes(title='Número de respostas',dtick=1)
     fig.update_traces(textposition='outside',cliponaxis=False)
@@ -69,7 +90,7 @@ def multiescolha(df, coluna, titulo, nmax=10):
     if vc.empty:
         st.info('Sem dados.'); return
     tab = vc.rename_axis('Item').reset_index(name='Menções').iloc[::-1]
-    fig=px.bar(tab,x='Menções',y='Item',orientation='h',text='Menções', color_discrete_sequence=CORES)
+    fig=px.bar(tab,x='Menções',y='Item',orientation='h',text='Menções',color='Item',color_discrete_sequence=CORES)
     fig.update_layout(title=titulo,height=max(320,160+38*len(tab)), margin=dict(l=8,r=12,t=50,b=25),showlegend=False)
     fig.update_yaxes(title=None)
     fig.update_xaxes(title='Menções (múltipla escolha)',dtick=1)
@@ -152,8 +173,18 @@ def exibir_mapa(df):
     return pd.concat([pontuais, aproximados])
 
 escolas, agentes = ler_bases()
-st.title('📚 Mapa do acesso à leitura e à cultura')
-st.caption('Ourinhos (SP)  ·  Diagnóstico para planejamento cultural  ·  Dados declarados nos questionários de 2026')
+st.markdown("""
+<div class="cultura-hero">
+  <div class="eyebrow">Fatec Ourinhos · Ciência de Dados · Plano Municipal do Livro</div>
+  <h1>📚 Cultura em dados: Ourinhos</h1>
+  <p>Um olhar integrado sobre escolas, bibliotecas, autores, coletivos e iniciativas de leitura para apoiar decisões e ampliar o acesso à cultura.</p>
+  <div class="cultura-chips">
+    <span>📍 Território</span><span>📖 Livro e leitura</span><span>✍️ Produção autoral</span>
+    <span>🎙️ Ações literárias</span><span>✨ Diagnóstico ampliado</span>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+st.caption('Pesquisa 2026 · Indicadores exploratórios com recortes e fontes explicitados · Ourinhos/SP')
 st.info('Leitura dos indicadores: estes números representam apenas os formulários recebidos, não um censo de todos os equipamentos culturais ou escolares do município.',icon='ℹ️')
 st.caption("Mapa atualizado: versão 31/10/2026 • 31 respostas, 29 localizações distintas, coordenadas já salvas.")
 
@@ -172,7 +203,7 @@ with st.sidebar:
     st.caption(f'Escolas no filtro: {len(filtradas)}/{len(escolas)}')
     st.caption(f'Iniciativas no filtro: {len(agentes_filtrados)}/{len(agentes)}')
 
-aba_geral, aba_escola, aba_agentes, aba_mapa, aba_qualidade, aba_ampliada = st.tabs(['Visão geral','Escolas e bibliotecas','Iniciativas culturais','Mapa geográfico','Metodologia e qualidade','Diagnóstico ampliado'])
+aba_geral, aba_escola, aba_agentes, aba_mapa, aba_qualidade, aba_ampliada = st.tabs(['📊 Visão geral','🏫 Escolas e bibliotecas','🎭 Iniciativas culturais','🗺️ Mapa geográfico','🧪 Metodologia e qualidade','✨ Diagnóstico ampliado'])
 
 with aba_geral:
     st.subheader('Indicadores essenciais')
@@ -255,7 +286,7 @@ with aba_agentes:
         válidas=int(agentes_filtrados[col].ne('').sum())
         vals.append({'Desafio':nome,'Grande ou muito grande':n,'Respostas válidas':válidas})
     resultado=pd.DataFrame(vals).sort_values('Grande ou muito grande',ascending=True)
-    fig=px.bar(resultado,x='Grande ou muito grande',y='Desafio',orientation='h',text='Grande ou muito grande',color_discrete_sequence=CORES)
+    fig=px.bar(resultado,x='Grande ou muito grande',y='Desafio',orientation='h',text='Grande ou muito grande',color='Desafio',color_discrete_sequence=CORES)
     fig.update_xaxes(dtick=1,title='Iniciativas que indicaram desafio grande ou muito grande')
     fig.update_yaxes(title=None)
     fig.update_traces(textposition='outside',cliponaxis=False)
@@ -323,7 +354,7 @@ with aba_qualidade:
         com_acessibilidade=('acessibilidade_inclusao',lambda s:s.eq('Sim').sum())
     ).reset_index()
     st.download_button('Baixar resumo agregado por segmento (CSV)',data=agregadas.to_csv(index=False).encode('utf-8-sig'),file_name='resumo_cultura_ourinhos.csv',mime='text/csv')
-    st.caption('Dados conferidos a partir das duas exportações de formulários; as posições geográficas dependem de geocodificação posterior e revisão humana.')
+    st.caption('Indicadores escolares e de iniciativas conferidos nas bases originais; as coordenadas das escolas já estão no CSV, sujeitas a revisão cartográfica. As fontes complementares são analisadas na aba Diagnóstico ampliado.')
 
 st.divider()
 st.caption('Painel demonstrativo de planejamento cultural • Ourinhos/SP • Não publicar bases originais dos formulários no repositório.')
